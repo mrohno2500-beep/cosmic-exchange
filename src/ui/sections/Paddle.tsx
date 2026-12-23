@@ -20,7 +20,7 @@ export function Paddle() {
 
   return (
     <section id="paddle" className={styles.paddle} data-shot="paddle" aria-labelledby="paddle-title">
-      <div className={`${styles.text} passage`}>
+      <div className={`${styles.text} passage`} data-words>
         <h2 id="paddle-title" tabIndex={-1}>
           Your name, drawn in orbit
         </h2>

@@ -98,3 +98,24 @@
     margin-top: 0.8rem;
   }
 }
+
+@media (max-height: 30rem) and (min-aspect-ratio: 11/10) {
+  .text > p {
+    margin-top: 0.5rem;
+    line-height: 1.45;
+  }
+  .form {
+    margin-top: 0.6rem;
+  }
+  .field input {
+    padding: 0.1rem 0 0.3rem;
+    font-size: 1.5rem;
+  }
+  .row {
+    margin-top: 0.7rem;
+  }
+  .note {
+    min-height: 0;
+    margin-top: 0.4rem;
+  }
+}

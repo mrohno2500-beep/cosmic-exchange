@@ -69,20 +69,54 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* Narrow: the two lists, then the note. The seal needs the room above them. */
-@media (max-width: 52rem) {
+/* Narrow, or a phone on its side: every link in one small grid, then the note. The seal needs the room above them. */
+@media (max-width: 52rem), (max-height: 30rem) {
   .columns {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(3, max-content);
+    justify-content: space-between;
+    gap: 0 1rem;
   }
-  .columns nav ul {
-    display: block;
+  .columns nav,
+  .columns nav ul,
+  .collect,
+  .collect ul {
+    display: contents;
   }
   .columns > :first-child {
-    order: 3;
+    order: 1;
     grid-column: 1 / -1;
+    width: 0; /* the note takes the grid's width and has no say in it */
+    min-width: 100%;
+    margin-top: 0.9rem;
   }
-  .columns > :first-child h3,
+  .columns h3,
   .columns > :last-child {
     display: none;
+  }
+}
+@media (max-height: 30rem) and (min-aspect-ratio: 11/10) {
+  .columns {
+    grid-template-columns: repeat(6, max-content);
+  }
+  .columns > :first-child {
+    margin-top: 0.2rem;
+  }
+  .columns p {
+    max-width: none;
+  }
+  .band {
+    height: 1.6rem;
+    margin-top: 0.6rem;
+  }
+  .name {
+    font-size: min(9.72vw, 15svh);
+  }
+  .foot {
+    margin-top: 0.3rem;
+  }
+}
+@media (max-width: 21.5rem) {
+  .columns {
+    grid-template-columns: repeat(2, max-content);
   }
 }

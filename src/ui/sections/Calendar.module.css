@@ -85,3 +85,27 @@
     height: 46svh;
   }
 }
+
+@media (max-height: 30rem) and (min-aspect-ratio: 11/10) {
+  .text > p,
+  .day {
+    max-width: 36vw;
+    line-height: 1.45;
+  }
+  .text > p {
+    margin-top: 0.5rem;
+  }
+  .day {
+    margin-top: 0.7rem;
+    padding-top: 0.5rem;
+  }
+  .day time {
+    font-size: 1.5rem;
+  }
+  .day p {
+    margin-top: 0.1rem;
+  }
+  .day div {
+    margin-top: 0.1rem;
+  }
+}

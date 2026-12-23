@@ -72,7 +72,7 @@ export function Hammer() {
 
   return (
     <section ref={section} id="hammer" className={`${styles.hammer} ${styles[state] ?? ''}`} data-shot="hammer" data-cursor="Hold" aria-labelledby="hammer-title">
-      <div className={`${styles.stage} passage`}>
+      <div className={`${styles.stage} passage`} data-words>
         <h2 id="hammer-title" tabIndex={-1}>
           One sound ends every sale
         </h2>

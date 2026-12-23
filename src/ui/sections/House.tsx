@@ -6,7 +6,7 @@ export function House() {
   return (
     <section id="house" aria-labelledby="house-title">
       <div className={styles.statement} data-shot="gravity">
-        <p className="kindle">
+        <p className="kindle" data-words>
           {statement.map((word, i) => (
             <span key={i} style={{ '--i': i } as React.CSSProperties}>
               {word}{' '}
@@ -15,7 +15,7 @@ export function House() {
         </p>
       </div>
       <div className={styles.emblem} data-shot="emblem">
-        <div className="passage">
+        <div className="passage" data-words>
           <h2 id="house-title" tabIndex={-1}>
             One curve holds the house together
           </h2>

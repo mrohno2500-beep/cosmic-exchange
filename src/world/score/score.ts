@@ -114,7 +114,31 @@ export const score: Record<ShotId, Shot> = {
   close: { ...base, form: 'seal', azimuth: -52, elevation: 64, distance: 45, shift: [0, 0.5], tall: [0, 0.56], back: 1.3, nebula: 0.8, mass: 0.4, sheet: 0.03, beaming: 0.3, aperture: 2, scrim: [0, -1, 0.66, 0.8] },
 };
 
+/**
+ * Where each shape ends on a tall screen, as composed above: a fraction of the frame from the top.
+ * Its lowest point or, for the calendar, whose words sit over it, the tip of its needle.
+ */
+const edges: Record<ShotId, number> = {
+  arrival: 0.46,
+  gravity: 0.62,
+  emblem: 0.58,
+  saleroom: 0.44,
+  rotunda: 0.55,
+  nave: 0.48,
+  cabinet: 0.53,
+  veil: 0.67,
+  calendar: 0.555,
+  hammer: 0.48,
+  paddle: 0.485,
+  close: 0.38,
+};
+/** The same on a wide screen, for the two shapes whose words sit under them there too. */
+const wideEdges: Partial<Record<ShotId, number>> = { hammer: 0.555, close: 0.46 };
+/** Clear air between a shape and its words, in CSS pixels. */
+const AIR = 12;
+
 const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
+const clamp = (x: number, low: number, high: number) => Math.min(high, Math.max(low, x));
 
 const fields = Object.keys(base) as (keyof Shot)[];
 
@@ -140,22 +164,82 @@ interface Mark {
   id: ShotId;
   /** Scroll position at which this shot is exactly framed. */
   at: number;
+  /** Top and bottom of its words on screen at that moment, in CSS pixels. */
+  words: [number, number];
 }
 
 let marks: Mark[] = [];
 
-/** Measures every element that names a shot (`data-shot`). Call after layout changes. */
+let probe: HTMLElement | null = null;
+
+/** Height of the viewport while a phone's toolbars are showing. It does not change as they slide away. */
+function smallHeight() {
+  if (!probe) {
+    probe = document.createElement('div');
+    probe.style.cssText = 'position:absolute;top:0;width:0;height:100svh;visibility:hidden;pointer-events:none';
+    document.body.append(probe);
+  }
+  return probe.offsetHeight || innerHeight;
+}
+
+/** Top of an element on the page, or on its pinned stage, whatever scroll animation it is in the middle of. */
+function restingTop(el: HTMLElement) {
+  let top = 0;
+  for (let node: Element | null = el; node instanceof HTMLElement; node = node.offsetParent) {
+    if (getComputedStyle(node).position === 'sticky') return { top, pinned: true };
+    top += node.offsetTop;
+  }
+  return { top, pinned: false };
+}
+
+/** Measures every element that names a shot (`data-shot`), and its words (`data-words`). Call after layout changes. */
 export function measureMarks() {
-  const half = innerHeight / 2;
-  const end = Math.max(0, document.documentElement.scrollHeight - innerHeight);
+  const small = smallHeight();
+  const page = document.documentElement.scrollHeight;
   marks = [...document.querySelectorAll<HTMLElement>('[data-shot]')]
     .map((el) => {
       const box = el.getBoundingClientRect();
-      const middle = box.top + scrollY + box.height / 2 - half;
-      return { id: el.dataset.shot as ShotId, at: Math.min(end, Math.max(0, middle)) };
+      const middle = box.top + scrollY + box.height / 2;
+      const framed = (view: number) => clamp(middle - view / 2, 0, Math.max(0, page - view));
+      const words = (el.querySelector('[data-words]') ?? el.closest('section')?.querySelector('[data-words]')) as HTMLElement | null;
+      const span: [number, number] = [small, 0];
+      if (words) {
+        const { top, pinned } = restingTop(words);
+        span[0] = pinned ? top : top - framed(small);
+        span[1] = span[0] + words.offsetHeight;
+      }
+      return { id: el.dataset.shot as ShotId, at: framed(innerHeight), words: span };
     })
     .sort((a, b) => a.at - b.at);
   return marks;
+}
+
+/* Words keep their size on a small screen, so there the shape takes the room they leave. */
+
+const wordsOf = (id: ShotId, height: number) => marks.find((mark) => mark.id === id)?.words ?? [height, 0];
+
+/** Shrinks a shape towards the top of the frame until its lower edge is clear of the words. */
+function above(top: number, edge: number, y: number, back: number) {
+  const size = clamp((top - AIR) / edge, 0.55, 1);
+  return { y: 1 - (1 - y) * size, back: back / size };
+}
+
+/** Vertical place and extra distance of a shot on a wide screen. */
+export function fitWide(id: ShotId, height: number) {
+  const y = score[id].shift[1];
+  const edge = wideEdges[id];
+  return edge ? above(wordsOf(id, height)[0], edge * height, y, 1) : { y, back: 1 };
+}
+
+/** The same on a tall screen, where `below` says which end of the frame the words are at. */
+export function fitTall(id: ShotId, height: number) {
+  const { tall, back } = score[id];
+  const [top, bottom] = wordsOf(id, height);
+  const edge = edges[id] * height;
+  if (id !== 'calendar') return { ...above(top, edge, tall[1], back), below: 1 };
+  // The calendar's words are over it: the ring sinks until its needle is clear, but never out of sight.
+  const sink = clamp(bottom + AIR - edge, 0, 0.26 * height);
+  return { y: tall[1] - (2 * sink) / height, back, below: 0 };
 }
 
 const ease = (t: number) => t * t * t * (t * (t * 6 - 15) + 10);

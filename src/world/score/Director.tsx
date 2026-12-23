@@ -10,7 +10,7 @@ import { forms, signature, trace, type FormId } from '../rosette/forms';
 import type { Loom } from '../rosette/Loom';
 import { thread } from '../rosette/threads';
 import { isWide, needleAt } from './needle';
-import { blankShot, locate, measureMarks, mixShots, score, type ShotId } from './score';
+import { blankShot, fitTall, fitWide, locate, measureMarks, mixShots, score, type ShotId } from './score';
 
 const { damp, degToRad, smootherstep, lerp } = MathUtils;
 const UP = new Vector3(0, 1, 0);
@@ -62,6 +62,7 @@ export function Director({ pipeline, loom, group }: { pipeline: Pipeline; loom: 
 
   useEffect(() => {
     measureMarks();
+    document.fonts.ready.then(measureMarks); // lines may wrap differently in the real typeface
     const observer = new ResizeObserver(() => measureMarks());
     observer.observe(document.body);
     addEventListener('resize', measureMarks);
@@ -122,11 +123,11 @@ export function Director({ pipeline, loom, group }: { pipeline: Pipeline; loom: 
           pipeline.reset();
         }
       } else s.fade = Math.min(1, s.fade + dt * 2.5);
-      mixShots(shot, score[s.near], score[s.near], 0);
-    } else {
-      s.near = near;
-      mixShots(shot, score[from], score[to], t);
-    }
+    } else s.near = near;
+    const a = calm ? s.near : from;
+    const b = calm ? s.near : to;
+    const k = calm ? 0 : t;
+    mixShots(shot, score[a], score[b], k);
     live.shot = s.near;
 
     /* Which form should the threads take? Wait a moment, so a fast scroll does not flicker. */
@@ -174,15 +175,31 @@ export function Director({ pipeline, loom, group }: { pipeline: Pipeline; loom: 
 
     /* Camera. */
     const aspect = size.width / size.height;
-    const wide = isWide(size) ? 1 : 0;
-    const squarish = wide * Math.max(0, 16 / 9 / aspect - 1);
-    const shiftX = lerp(shot.tall[0], shot.shift[0], wide);
-    const short = smootherstep(760 - size.height, 0, 170) * wide;
-    const shiftY = lerp(shot.tall[1], shot.shift[1], wide) - shot.sink * short;
+    const scrim = pipeline.look.uScrim.value;
+    let shiftX: number;
+    let shiftY: number;
+    let back: number;
+    if (isWide(size)) {
+      // Words beside the shape: step back in squarish windows, and sink a little in short ones.
+      const one = fitWide(a, size.height);
+      const two = fitWide(b, size.height);
+      shiftX = shot.shift[0];
+      shiftY = lerp(one.y, two.y, k) - shot.sink * smootherstep(760 - size.height, 0, 170);
+      back = lerp(one.back, two.back, k) * (1 + Math.max(0, 16 / 9 / aspect - 1) * shot.hold);
+      scrim.set(...shot.scrim);
+    } else {
+      // Words under it, or over it: take the room they leave.
+      const one = fitTall(a, size.height);
+      const two = fitTall(b, size.height);
+      shiftX = shot.tall[0];
+      shiftY = lerp(one.y, two.y, k);
+      back = lerp(one.back, two.back, k);
+      scrim.set(0, 1 - 2 * lerp(one.below, two.below, k), 0.42, 0.9);
+    }
     const drift = calm ? 0 : 1;
     const az = degToRad(shot.azimuth - s.px * 3.4 + Math.sin(s.clock * 0.071) * 1.3 * drift + (1 - rise) * -16);
     const el = degToRad(shot.elevation * rise + s.py * 1.9 * rise + Math.sin(s.clock * 0.093) * 0.35 * drift * rise);
-    const distance = shot.distance * lerp(shot.back, 1, wide) * (1 + squarish * shot.hold) * lerp(1.22, 1, rise) * (1 - s.lift * 0.05);
+    const distance = shot.distance * back * lerp(1.22, 1, rise) * (1 - s.lift * 0.05);
     camera.fov = shot.fov;
     camera.position.set(Math.sin(az) * Math.cos(el) * distance, Math.sin(el) * distance + shot.target, Math.cos(az) * Math.cos(el) * distance);
     camera.up.copy(UP);
@@ -225,7 +242,6 @@ export function Director({ pipeline, loom, group }: { pipeline: Pipeline; loom: 
     bezel.uShow.value = damp(bezel.uShow.value, target.bezel, 2.6, dt);
     pipeline.look.uExposure.value = shot.exposure * (1 + flash * 0.35);
     pipeline.look.uBloom.value = 0.055 + flash * 0.07;
-    pipeline.look.uScrim.value.set(...shot.scrim).setZ(shot.scrim[2] * wide + (1 - wide) * 0.25);
     pipeline.look.uFade.value = s.fade;
   }, -1);
 

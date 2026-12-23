@@ -9,7 +9,7 @@ import styles from './Close.module.css';
 export function Close() {
   return (
     <footer className={styles.close} data-shot="close">
-      <div className={styles.columns}>
+      <div className={styles.columns} data-words>
         <div>
           <h3>{house.line}</h3>
           <p>A fictional house, built as a design study. Nothing here is for sale, and nothing you type leaves this page.</p>
@@ -26,7 +26,7 @@ export function Close() {
             ))}
           </ul>
         </nav>
-        <div>
+        <div className={styles.collect}>
           <h3>Collect</h3>
           <ul>
             <li>

@@ -59,7 +59,7 @@ export function Rooms() {
         ))}
       </div>
       <div className={styles.stage}>
-        <div className={styles.guide}>
+        <div className={styles.guide} data-words>
           <h2 id="rooms-title" tabIndex={-1}>
             Five rooms, lit and waiting
           </h2>

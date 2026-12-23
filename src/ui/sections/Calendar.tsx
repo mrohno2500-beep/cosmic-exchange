@@ -116,7 +116,7 @@ export function Calendar() {
           onKeyDown={keys}
         />
       )}
-      <div className={`${styles.text} passage`}>
+      <div className={`${styles.text} passage`} data-words>
         <h2 id="calendar-title" tabIndex={-1}>
           The house keeps star time
         </h2>

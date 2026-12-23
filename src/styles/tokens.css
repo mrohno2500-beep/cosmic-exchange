@@ -61,3 +61,12 @@
     --bar: 4.6rem;
   }
 }
+
+/* A phone on its side. */
+@media (max-height: 30rem) and (min-aspect-ratio: 11/10) {
+  :root {
+    --title: 1.75rem;
+    --lead: 0.94rem;
+    --bar: 4rem;
+  }
+}

@@ -36,3 +36,10 @@
     width: min(100%, 34rem);
   }
 }
+
+@media (max-height: 30rem) and (min-aspect-ratio: 11/10) {
+  .emblem p {
+    margin-top: 0.6rem;
+    line-height: 1.45;
+  }
+}

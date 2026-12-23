@@ -234,3 +234,32 @@
     margin-top: 0.4rem;
   }
 }
+
+@media (max-height: 30rem) and (min-aspect-ratio: 11/10) {
+  .stage {
+    min-height: 0;
+    padding-block: calc(var(--bar) + 0.3rem) 1rem;
+  }
+  .guide h2 {
+    margin-bottom: 0.4rem;
+    font-size: 1.1rem;
+  }
+  .names button {
+    padding: 0.06em 0;
+    font-size: 1.4rem;
+  }
+  .purpose p {
+    max-width: 17rem;
+    font-size: 0.94rem;
+    line-height: 1.4;
+  }
+  .names [aria-current] .purpose p {
+    padding: 0.1rem 0 0.45rem;
+  }
+  .plate h3 {
+    display: none;
+  }
+  .plate dl > div {
+    padding: 0.22rem 0;
+  }
+}

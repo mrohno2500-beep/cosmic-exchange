@@ -13,7 +13,7 @@ export function Entrance() {
   return (
     <section id="entrance" className={`${styles.entrance} ${open ? '' : styles.closed}`} aria-labelledby="entrance-title">
       <div className={`${styles.frame} leave`} data-shot="arrival">
-        <div className={styles.words}>
+        <div className={styles.words} data-words>
           <h1 id="entrance-title">
             {lines.map((line, n) => (
               <span key={line} className={styles.line} style={{ '--n': n } as React.CSSProperties}>
