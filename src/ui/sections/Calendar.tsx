@@ -5,6 +5,8 @@ import { ThreadButton } from '../parts/ThreadLink';
 import styles from './Calendar.module.css';
 
 const DAY = 1 / YEAR;
+/** Hardest the ring can be thrown, in turns per millisecond: it runs on for about seven months at most. */
+const FASTEST = 0.0014;
 const long = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
 const weekday = new Intl.DateTimeFormat('en-GB', { weekday: 'long' });
 const sameDay = (a: Date, b: Date) => a.toDateString() === b.toDateString();
@@ -57,7 +59,7 @@ export function Calendar() {
       const step = -by / (Math.PI * 2);
       const dt = Math.max(1, e.timeStamp - last);
       last = e.timeStamp;
-      s.speed = s.speed * 0.7 + (step / dt) * 0.3;
+      s.speed = Math.max(-FASTEST, Math.min(FASTEST, s.speed * 0.7 + (step / dt) * 0.3));
       turnTo(live.dial + step);
     };
     const up = (e: PointerEvent) => {
