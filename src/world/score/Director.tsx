@@ -9,7 +9,7 @@ import { bezel } from '../rosette/bezelUniforms';
 import { forms, signature, trace, type FormId } from '../rosette/forms';
 import type { Loom } from '../rosette/Loom';
 import { thread } from '../rosette/threads';
-import { needleAt } from './needle';
+import { isWide, needleAt } from './needle';
 import { blankShot, locate, measureMarks, mixShots, score, type ShotId } from './score';
 
 const { damp, degToRad, smootherstep, lerp } = MathUtils;
@@ -174,14 +174,15 @@ export function Director({ pipeline, loom, group }: { pipeline: Pipeline; loom: 
 
     /* Camera. */
     const aspect = size.width / size.height;
-    const wide = smootherstep(aspect, 0.98, 1.24);
+    const wide = isWide(size) ? 1 : 0;
+    const squarish = wide * Math.max(0, 16 / 9 / aspect - 1);
     const shiftX = lerp(shot.tall[0], shot.shift[0], wide);
     const short = smootherstep(760 - size.height, 0, 170) * wide;
     const shiftY = lerp(shot.tall[1], shot.shift[1], wide) - shot.sink * short;
     const drift = calm ? 0 : 1;
     const az = degToRad(shot.azimuth - s.px * 3.4 + Math.sin(s.clock * 0.071) * 1.3 * drift + (1 - rise) * -16);
     const el = degToRad(shot.elevation * rise + s.py * 1.9 * rise + Math.sin(s.clock * 0.093) * 0.35 * drift * rise);
-    const distance = shot.distance * lerp(shot.back, 1, wide) * lerp(1.22, 1, rise) * (1 - s.lift * 0.05);
+    const distance = shot.distance * lerp(shot.back, 1, wide) * (1 + squarish * shot.hold) * lerp(1.22, 1, rise) * (1 - s.lift * 0.05);
     camera.fov = shot.fov;
     camera.position.set(Math.sin(az) * Math.cos(el) * distance, Math.sin(el) * distance + shot.target, Math.cos(az) * Math.cos(el) * distance);
     camera.up.copy(UP);

@@ -88,7 +88,7 @@
 }
 .purpose p {
   overflow: hidden;
-  max-width: 25rem;
+  max-width: min(25rem, 24vw);
   color: var(--ink-soft);
 }
 .names [aria-current] .purpose {
