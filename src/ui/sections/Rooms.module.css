@@ -1,0 +1,236 @@
+.rooms {
+  --step: 88svh;
+  position: relative;
+  height: calc(100svh + 4 * var(--step));
+  view-timeline: --rooms block;
+}
+
+.marks {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.marks i {
+  position: absolute;
+  top: calc(50svh + var(--n) * var(--step));
+  height: 0;
+  width: 100%;
+}
+
+.stage {
+  position: sticky;
+  top: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 27rem) minmax(0, 1fr) minmax(0, 19rem);
+  align-items: end;
+  height: 100svh;
+  min-height: 30rem;
+  padding: calc(var(--bar) + 1.5rem) var(--gutter) clamp(2rem, 6svh, 4rem);
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .stage {
+      animation: cross linear both;
+      animation-timeline: --rooms;
+      animation-range: entry 45% exit 45%;
+    }
+  }
+}
+@keyframes cross {
+  0% {
+    opacity: 0;
+  }
+  7%,
+  93% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+.guide {
+  align-self: center;
+}
+.guide h2 {
+  margin-bottom: clamp(1.2rem, 4svh, 2.6rem);
+  color: var(--ink-soft);
+  font-size: clamp(1.35rem, 1rem + 1vw, 1.9rem);
+  line-height: 1.2;
+  letter-spacing: 0;
+}
+
+.names button {
+  display: block;
+  width: 100%;
+  padding: 0.16em 0;
+  font: 400 clamp(1.9rem, min(0.8rem + 2.6vw, 7.4svh), 3.6rem)/1.1 var(--serif);
+  letter-spacing: -0.014em;
+  text-align: start;
+  color: rgb(244 237 220 / 0.42);
+  transition: color 0.7s, translate 0.9s var(--glide);
+}
+.names button:hover {
+  color: rgb(244 237 220 / 0.8);
+  translate: 0.35rem 0;
+}
+.names [aria-current] button {
+  color: var(--ink);
+}
+
+/* The line about a room opens beneath its name. */
+.purpose {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows 0.9s var(--glide), opacity 0.6s;
+}
+.purpose p {
+  overflow: hidden;
+  max-width: 25rem;
+  color: var(--ink-soft);
+}
+.names [aria-current] .purpose {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  transition-delay: 0.12s;
+}
+.names [aria-current] .purpose p {
+  padding: 0.35rem 0 1rem;
+}
+
+.pager {
+  display: none;
+}
+
+/* The plate beside an empty room: a catalogue entry with nothing entered. */
+.plate {
+  position: relative;
+  grid-column: 3;
+  color: var(--ink);
+}
+/* A pool of shade, so the fields read over whatever stands behind them. */
+.plate::before {
+  content: '';
+  position: absolute;
+  inset: -3.5rem -5rem -4rem -4.5rem;
+  z-index: -1;
+  background: radial-gradient(closest-side, rgb(5 3 12 / 0.82), rgb(5 3 12 / 0.62) 55%, transparent);
+  pointer-events: none;
+}
+.band {
+  display: block;
+  width: 100%;
+  height: 1.5rem;
+  color: var(--gold);
+  opacity: 0.75;
+}
+.plate h3 {
+  margin: 0.9rem 0 0.6rem;
+  font-size: 1.5rem;
+  line-height: 1.2;
+  letter-spacing: 0;
+}
+.plate dl > div {
+  display: grid;
+  grid-template-columns: 6.2rem 1fr;
+  align-items: end;
+  padding: 0.42rem 0;
+}
+.plate dt {
+  color: var(--ink-soft);
+  font-size: 0.94rem;
+}
+.plate dd {
+  position: relative;
+  min-height: 1.5rem;
+}
+.plate dd::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0.35rem;
+  height: 1px;
+  background: var(--hair);
+  transform-origin: left;
+  animation: rule 1.3s calc(0.25s + var(--n) * 0.09s) var(--glide) both;
+}
+.plate .filled::after {
+  display: none;
+}
+.plate small {
+  display: block;
+  margin-top: 0.7rem;
+  color: var(--ink-soft);
+  font-size: 0.94rem;
+  line-height: 1.5;
+}
+@keyframes rule {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@media (max-width: 68rem) and (min-aspect-ratio: 11/10) {
+  .stage {
+    grid-template-columns: minmax(0, 24rem) minmax(0, 1fr) minmax(0, 15rem);
+  }
+}
+
+@media (max-aspect-ratio: 11/10) {
+  .stage {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-end;
+    gap: 1.4rem;
+    padding-bottom: 1.6rem;
+  }
+  .guide {
+    align-self: stretch;
+  }
+  .guide h2 {
+    margin-bottom: 0.5rem;
+    font-size: 1.12rem;
+  }
+  .names li:not([aria-current]) {
+    display: none;
+  }
+  .names button {
+    pointer-events: none;
+    font-size: clamp(2.3rem, 9vw, 3.6rem);
+  }
+  .names [aria-current] .purpose p {
+    padding-bottom: 0;
+    max-width: 34rem;
+  }
+  .pager {
+    display: flex;
+    align-items: center;
+    gap: 1.6rem;
+    margin-top: 0.5rem;
+  }
+  .pager button {
+    padding-block: 0.7rem;
+  }
+  .pager button:disabled {
+    opacity: 0.35;
+    pointer-events: none;
+  }
+  .plate dl {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 1.6rem;
+  }
+  .plate dl > div {
+    grid-template-columns: auto 1fr;
+    gap: 0.7rem;
+  }
+  .plate h3,
+  .band {
+    display: none;
+  }
+  .plate small {
+    margin-top: 0.4rem;
+  }
+}

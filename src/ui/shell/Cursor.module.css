@@ -1,0 +1,27 @@
+/* Appears only where the page asks for a gesture it could not otherwise explain. */
+.cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 4;
+  display: grid;
+  place-items: center;
+  width: 4.6rem;
+  height: 4.6rem;
+  margin: -2.3rem 0 0 -2.3rem;
+  border: 1px solid rgb(236 217 168 / 0.75);
+  border-radius: 50%;
+  color: var(--champagne);
+  font: 400 1.05rem/1 var(--serif);
+  pointer-events: none;
+  opacity: 0;
+  scale: 0.3;
+  transition: opacity 0.35s, scale 0.7s var(--glide);
+}
+.shown {
+  opacity: 1;
+  scale: 1;
+}
+.pressed {
+  scale: 0.8;
+}

@@ -1,0 +1,67 @@
+/*
+ * Words arrive and leave with the camera. Pure CSS, tied to scroll position;
+ * where scroll timelines are missing, or motion is unwelcome, everything is
+ * simply visible.
+ */
+@keyframes passage {
+  0% {
+    opacity: 0;
+    translate: 0 5rem;
+  }
+  30%,
+  70% {
+    opacity: 1;
+    translate: 0 0;
+  }
+  100% {
+    opacity: 0;
+    translate: 0 -4rem;
+  }
+}
+
+@keyframes leave {
+  to {
+    opacity: 0;
+    translate: 0 -5rem;
+  }
+}
+
+@keyframes kindle {
+  from {
+    opacity: 0.16;
+  }
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .passage {
+      animation: passage linear both;
+      animation-timeline: view();
+    }
+
+    .leave {
+      animation: leave linear both;
+      animation-timeline: view();
+      animation-range: exit 0% exit 80%;
+    }
+
+    /* A sentence lit word by word at reading pace. */
+    .kindle {
+      --start: 16%;
+      --pace: 1.9%;
+      view-timeline: --reading block;
+    }
+    .kindle > span {
+      animation: kindle linear both;
+      animation-timeline: --reading;
+      animation-range: cover calc(var(--start) + var(--i) * var(--pace)) cover calc(var(--start) + 9% + var(--i) * var(--pace));
+    }
+    @media (max-aspect-ratio: 11/10) {
+      /* The words sit low on tall screens, so they are lit earlier. */
+      .kindle {
+        --start: 2%;
+        --pace: 0.9%;
+      }
+    }
+  }
+}

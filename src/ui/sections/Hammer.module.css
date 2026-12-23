@@ -1,0 +1,103 @@
+.hammer {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 160svh;
+  padding-inline: var(--gutter);
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  margin-top: 52svh;
+  text-align: center;
+}
+.stage p {
+  min-height: 1.6em;
+  margin-top: 1rem;
+  color: var(--ink-soft);
+  font-size: var(--lead);
+}
+
+/* The hold: a ring that fills while the hammer rises. */
+.hold {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 6.6rem;
+  height: 6.6rem;
+  margin-top: clamp(0.9rem, 3svh, 1.8rem);
+  border-radius: 50%;
+  background: radial-gradient(rgb(5 3 12 / 0.72), rgb(5 3 12 / 0.4));
+  font: 400 1.22rem/1 var(--serif);
+  color: var(--champagne);
+  touch-action: none;
+  -webkit-touch-callout: none;
+  transition: scale 0.7s var(--glide), color 0.4s;
+}
+.hold svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  rotate: -90deg;
+  fill: none;
+}
+.hold circle {
+  stroke: rgb(236 217 168 / 0.55);
+  stroke-width: 1;
+}
+.hold .fill {
+  stroke: var(--champagne);
+  stroke-width: 1.6;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 0.35s var(--glide);
+}
+.hold .wave {
+  stroke: var(--champagne);
+  opacity: 0;
+  transform-origin: center;
+}
+.hold:hover {
+  scale: 1.05;
+}
+
+.sound {
+  margin-top: 0.7rem;
+  font-size: 0.94rem;
+}
+
+.raised .hold {
+  scale: 0.9;
+  color: var(--ivory);
+}
+.raised .fill {
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 1.5s linear;
+}
+.fallen .wave {
+  animation: spread 1.9s calc(var(--n) * 0.16s) var(--glide) both;
+}
+@keyframes spread {
+  0% {
+    opacity: 0.9;
+    transform: scale(0.92);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(4.4);
+  }
+}
+
+@media (max-aspect-ratio: 11/10) {
+  .stage {
+    margin-top: 38svh;
+  }
+}

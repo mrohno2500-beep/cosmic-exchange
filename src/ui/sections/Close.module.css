@@ -1,0 +1,88 @@
+.close {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: 108svh;
+  padding: 50svh var(--gutter) 1.6rem;
+  overflow: clip;
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 0.8fr) minmax(0, 1.1fr);
+  gap: 2rem clamp(1.4rem, 4vw, 4rem);
+  align-items: start;
+}
+.columns h3 {
+  margin-bottom: 0.7rem;
+  font-size: 1.22rem;
+  letter-spacing: 0;
+}
+.columns p {
+  max-width: 24rem;
+  color: var(--ink-soft);
+}
+.columns nav ul {
+  display: grid;
+  grid-template-columns: repeat(2, max-content);
+  column-gap: 1.8rem;
+}
+.columns li a,
+.columns li button {
+  color: var(--ink-soft);
+}
+.columns li a:hover,
+.columns li button:hover {
+  color: var(--ink);
+}
+
+.band {
+  display: block;
+  width: 100%;
+  height: 2.4rem;
+  margin-top: clamp(1.6rem, 5svh, 3rem);
+  color: var(--gold);
+  opacity: 0.6;
+}
+
+/* The name, set as wide as the page. */
+.name {
+  margin: 0.05em 0 0 -0.04em;
+  font: 400 clamp(2rem, 9.72vw, 24rem)/0.95 var(--serif);
+  letter-spacing: -0.03em;
+  white-space: nowrap;
+  color: var(--ivory);
+}
+
+.foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.4rem 2rem;
+  margin-top: 1rem;
+  color: var(--ink-soft);
+  font-size: 0.94rem;
+}
+.foot span {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Narrow: the two lists, then the note. The seal needs the room above them. */
+@media (max-width: 52rem) {
+  .columns {
+    grid-template-columns: 1fr 1fr;
+  }
+  .columns nav ul {
+    display: block;
+  }
+  .columns > :first-child {
+    order: 3;
+    grid-column: 1 / -1;
+  }
+  .columns > :first-child h3,
+  .columns > :last-child {
+    display: none;
+  }
+}

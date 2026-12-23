@@ -1,0 +1,69 @@
+/* A small plate of brushed gold. The highlight follows the pointer. */
+.plate {
+  --mx: 50%;
+  --my: -1rem;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3.5rem;
+  padding: 0.35rem 1.9rem 0.45rem;
+  color: #160c2c;
+  font: 400 1.22rem/1 var(--serif);
+  letter-spacing: 0.005em;
+  text-shadow: none;
+  white-space: nowrap;
+  background:
+    radial-gradient(10rem 4.5rem at var(--mx) var(--my), rgb(255 249 232 / 0.8), rgb(255 240 205 / 0) 72%),
+    repeating-linear-gradient(0deg, rgb(255 255 255 / 0.07) 0 1px, rgb(80 48 0 / 0.05) 1px 2px, transparent 2px 3px),
+    linear-gradient(90deg, #c9a14f, #dfc17f 30%, #dcbc77 70%, #c79d4a);
+  box-shadow: 0 1.2rem 3rem -1.2rem rgb(201 162 75 / 0.55);
+  transition: box-shadow 0.6s var(--glide), filter 0.4s;
+}
+
+/* Engraved keyline, cut just inside the edge. */
+.plate::before {
+  content: '';
+  position: absolute;
+  inset: 4px;
+  border: 1px solid rgb(64 36 4 / 0.42);
+  box-shadow: 0 1px 0 rgb(255 246 220 / 0.55), inset 0 1px 0 rgb(255 246 220 / 0.35);
+  transition: inset 0.5s var(--glide);
+  pointer-events: none;
+}
+
+.plate:hover {
+  box-shadow: 0 1.6rem 3.6rem -1rem rgb(236 217 168 / 0.6);
+}
+.plate:hover::before {
+  inset: 6px;
+}
+.plate:active {
+  filter: brightness(0.93);
+}
+
+.small {
+  min-height: 2.75rem;
+  padding: 0.25rem 1.25rem 0.32rem;
+  font-size: 1.02rem;
+}
+
+/* Header variant: the engraving without the gold, so each screen keeps one gold plate. */
+.quiet {
+  color: var(--champagne);
+  background: radial-gradient(7rem 4rem at var(--mx) var(--my), rgb(236 217 168 / 0.2), transparent 70%), rgb(5 3 12 / 0.35);
+  box-shadow: inset 0 0 0 1px rgb(201 162 75 / 0.75);
+}
+.quiet::before {
+  border-color: rgb(201 162 75 / 0.32);
+  box-shadow: none;
+}
+.quiet:hover {
+  box-shadow: inset 0 0 0 1px var(--champagne);
+}
+
+@media (forced-colors: active) {
+  .plate {
+    border: 1px solid ButtonText;
+  }
+}

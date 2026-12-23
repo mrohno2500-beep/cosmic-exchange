@@ -1,0 +1,38 @@
+.statement {
+  display: flex;
+  align-items: flex-start;
+  min-height: 150svh;
+  padding: calc(25svh + var(--bar) + clamp(1rem, 7svh, 5rem)) var(--gutter) 0;
+}
+.statement p {
+  max-width: 10.6em;
+  font: 400 clamp(2.4rem, min(1rem + 4.5vw, 12.5svh), 5.8rem)/1.05 var(--serif);
+  letter-spacing: -0.018em;
+  text-wrap: balance;
+}
+
+.emblem {
+  display: flex;
+  align-items: center;
+  min-height: 150svh;
+  padding: var(--bar) var(--gutter) 0;
+}
+.emblem > div {
+  width: min(28.5rem, 33vw);
+}
+.emblem p {
+  margin-top: 1.5rem;
+  color: var(--ink-soft);
+  font-size: var(--lead);
+}
+
+@media (max-aspect-ratio: 11/10) {
+  .statement,
+  .emblem {
+    align-items: flex-end;
+    padding-block: 0 32svh;
+  }
+  .emblem > div {
+    width: min(100%, 34rem);
+  }
+}

@@ -1,0 +1,42 @@
+/* A link underlined by a taut thread; touch it and it vibrates, then settles. */
+.link {
+  position: relative;
+  display: inline-block;
+  padding: 0.55rem 0;
+  color: var(--ink);
+}
+
+.thread {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0.1rem;
+  height: 12px;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.thread svg {
+  display: block;
+  width: 200%;
+  height: 100%;
+  stroke: var(--gold);
+  transform: scaleY(0);
+}
+
+.link:hover svg,
+.link:focus-visible svg {
+  animation: pluck 1.5s var(--glide);
+}
+
+@keyframes pluck {
+  0% {
+    transform: translateX(-50%) scaleY(0);
+  }
+  14% {
+    transform: translateX(-42%) scaleY(1);
+  }
+  100% {
+    transform: translateX(0) scaleY(0);
+  }
+}

@@ -1,0 +1,118 @@
+.entrance {
+  position: relative;
+  min-height: 112svh;
+}
+
+.frame {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: max(100svh, 34rem);
+  padding: calc(var(--bar) + clamp(1.2rem, 7svh, 5.5rem)) var(--gutter) 1.9rem;
+}
+
+.words h1 {
+  font-size: clamp(2.3rem, min(0.7rem + 5.05vw, 10.6svh), 6.6rem);
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+/* Each line rises out of its own slot once the threads have lifted. */
+.line {
+  display: block;
+  overflow: clip;
+  overflow-clip-margin: 0.12em;
+  padding-bottom: 0.1em;
+  margin-bottom: -0.1em;
+}
+.line > span {
+  display: block;
+  transition: translate 1.9s var(--glide), opacity 1.4s;
+  transition-delay: calc(1s + var(--n) * 0.16s);
+}
+
+.lead {
+  max-width: 37ch;
+  margin-top: clamp(0.9rem, 2.6svh, 1.7rem);
+  color: var(--ink-soft);
+  font-size: var(--lead);
+  line-height: 1.55;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.9rem 2.2rem;
+  margin-top: clamp(1.2rem, 3.6svh, 2.2rem);
+}
+
+.lead,
+.actions,
+.status {
+  transition: opacity 1.6s, translate 1.8s var(--glide);
+}
+.lead {
+  transition-delay: 1.65s;
+}
+.actions {
+  transition-delay: 1.95s;
+}
+.status {
+  transition-delay: 2.7s;
+}
+
+.status {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.2rem 2rem;
+  margin-top: auto;
+  color: var(--ink-soft);
+  font-size: 0.94rem;
+}
+.status time,
+.status span {
+  font-variant-numeric: tabular-nums;
+}
+
+.closed .line > span {
+  translate: 0 108%;
+  opacity: 0;
+  transition: none;
+}
+.closed .lead,
+.closed .actions,
+.closed .status {
+  opacity: 0;
+  translate: 0 1rem;
+  transition: none;
+}
+
+/* Short, wide windows: keep the words clear of the horizon. */
+@media (max-height: 44rem) and (min-aspect-ratio: 11/10) {
+  .lead {
+    max-width: 52ch;
+  }
+}
+/* A phone on its side has no room for the paragraph at all. */
+@media (max-height: 30rem) and (min-aspect-ratio: 11/10) {
+  .lead {
+    display: none;
+  }
+}
+
+@media (max-aspect-ratio: 11/10) {
+  .words h1 {
+    font-size: clamp(2.5rem, min(9.4vw, 8.4svh), 5.6rem);
+  }
+  .frame {
+    justify-content: flex-end;
+  }
+  .words {
+    margin-top: auto;
+  }
+  .status {
+    margin-top: clamp(1.4rem, 4svh, 2.6rem);
+  }
+}
